@@ -1,0 +1,146 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@config "../tailwind.config.ts";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Xtratime / Live Scorez design tokens */
+    --background: 220 20% 97%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    --primary: 82 52% 43%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 80 52% 93%;
+    --primary-muted: 82 36% 82%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 240 4% 56%;
+    --accent: 80 52% 93%;
+    --accent-foreground: 82 52% 43%;
+
+    --destructive: 4 100% 59%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 69% 49%;
+    --warning: 35 100% 50%;
+    --info: 211 100% 50%;
+
+    --navy: 225 68% 15%;
+    --navy-foreground: 0 0% 100%;
+    --pitch: 134 55% 39%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 82 52% 43%;
+    --radius: 1rem;
+
+    /* Qualification zone colors */
+    --zone-champions: 48 96% 53%;
+    --zone-ucl: 211 100% 50%;
+    --zone-uel: 35 100% 50%;
+    --zone-uecl: 142 69% 49%;
+    --zone-relegation: 4 100% 59%;
+  }
+
+  .dark {
+    --background: 225 30% 8%;
+    --foreground: 0 0% 98%;
+    --card: 225 25% 12%;
+    --card-foreground: 0 0% 98%;
+    --popover: 225 25% 12%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 82 58% 56%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 84 28% 22%;
+    --primary-muted: 84 22% 30%;
+
+    --secondary: 225 20% 18%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 225 20% 18%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 84 28% 22%;
+    --accent-foreground: 82 66% 66%;
+
+    --destructive: 4 80% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 60% 45%;
+    --warning: 35 90% 50%;
+    --info: 211 90% 55%;
+
+    --navy: 225 50% 10%;
+    --navy-foreground: 0 0% 98%;
+    --pitch: 134 45% 32%;
+
+    --border: 225 15% 22%;
+    --input: 225 15% 22%;
+    --ring: 82 58% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    @apply h-full overflow-hidden;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+}
+
+@layer components {
+  .dashboard-card {
+    @apply rounded-2xl border border-border;
+  }
+
+  .nav-link-active {
+    @apply relative font-semibold text-primary after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:rounded-full after:bg-primary;
+  }
+
+  .live-badge {
+    @apply inline-flex items-center rounded-md bg-destructive px-1.5 py-0.5 text-[10px] font-bold text-destructive-foreground;
+  }
+
+  .stat-bar-home {
+    @apply h-1.5 rounded-full bg-primary;
+  }
+
+  .stat-bar-away {
+    @apply h-1.5 rounded-full bg-primary;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-border;
+  }
+}
